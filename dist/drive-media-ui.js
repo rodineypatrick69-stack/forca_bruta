@@ -32,3 +32,7 @@ render=function(){
  tabs.querySelectorAll('button:not(#training-tab-midias)').forEach(button=>{button.setAttribute('aria-selected','false');button.classList.remove('primary')});
  pane.className='pane-midias';pane.setAttribute('aria-labelledby','training-tab-midias');pane.innerHTML=hpeMediaLibraryScreen();hpeRenderDriveMedia();
 };
+
+function hpeTrainingTopButton(){return '<div class="exercise-page-actions"><button type="button" class="exercise-top-button" aria-label="Voltar ao início da criação de treino" onclick="window.scrollTo(0,0)">Voltar ao início</button></div>'}
+const hpeReturnToTopOriginalRender=render;
+render=function(){hpeReturnToTopOriginalRender();if(role!=='personal'||page!=='treinos')return;const pane=document.querySelector('#training-pane');if(!pane||pane.querySelector('.exercise-page-actions'))return;pane.insertAdjacentHTML('beforeend',hpeTrainingTopButton())};
