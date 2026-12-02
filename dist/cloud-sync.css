@@ -1,5 +1,4 @@
 .hpe-sync-bar{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:36;background:#191919;color:#f3f3f4;border:1px solid #575757;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);font-size:12px}.hpe-sync-bar[hidden]{display:none}.hpe-sync-bar button{padding:7px 10px;font-size:12px}@media(max-width:650px){.hpe-sync-bar{bottom:calc(70px + env(safe-area-inset-bottom));font-size:11px}}[data-theme=claro] .hpe-sync-bar{background:#fff;color:#202020}
 
-/* Routine synchronization continues without floating notifications. */
-.hpe-sync-bar{display:none!important}
+.hpe-sync-bar[data-state=error]{border-color:#c15b4d}.hpe-sync-bar[data-state=pending]{border-color:#bd8738}.hpe-sync-bar[data-state=success]{border-color:#578d65}
 .personal-admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.personal-admin-actions button{min-height:44px}#hpePersonalEditForm input,#hpePersonalCredentialEmail,#hpePersonalCredentialPassword{width:100%;min-height:44px}#hpePersonalCredentialPassword{font-family:monospace;font-size:18px}
