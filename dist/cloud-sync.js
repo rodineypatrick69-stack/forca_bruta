@@ -1,7 +1,7 @@
 let hpeSyncOwner=null,hpeSyncRevision=0,hpeSyncReady=false,hpeSyncDirty=false,hpeSyncBusy=false,hpeSyncConflict=false,hpeSyncTimer;
 const syncBar=document.createElement('section');syncBar.className='hpe-sync-bar';syncBar.hidden=true;
 syncBar.innerHTML='<span id="hpeSyncStatus" role="status">Sincronização aguardando login</span><button onclick="hpeSyncNow()">Sincronizar</button>';document.body.append(syncBar);
-function hpeSyncStatus(text){$('#hpeSyncStatus').textContent=text;syncBar.hidden=!hpeProfile}
+let hpeSyncNoticeTimer;function hpeSyncStatus(text){$('#hpeSyncStatus').textContent=text;const error=/conflito|toque em sincronizar|sincronização indisponível|sem sincronização|falha de conexão/i.test(text),pending=/carregando dados|alterações aguardando envio|salvando no supabase/i.test(text),success=/dados sincronizados/i.test(text);syncBar.dataset.state=error?'error':pending?'pending':success?'success':'idle';syncBar.hidden=!hpeProfile||!(error||pending||success);clearTimeout(hpeSyncNoticeTimer);if(success)hpeSyncNoticeTimer=setTimeout(()=>{if(syncBar.dataset.state==='success')syncBar.hidden=true},2500)}
 function hpeSyncPayload(value){return JSON.parse(JSON.stringify(value,(key,item)=>['password','ceoAccount'].includes(key)?undefined:item))}
 function hpeSyncMeta(){localStorage.setItem('hpe-sync-meta-'+hpeSyncOwner,JSON.stringify({revision:hpeSyncRevision,dirty:hpeSyncDirty}))}
 function hpeSyncPersist(){localStorage.setItem(window.hpeDataKey,JSON.stringify(data));hpeSyncMeta()}
